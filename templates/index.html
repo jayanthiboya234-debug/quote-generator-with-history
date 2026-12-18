@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quote Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+        .card { background: #f4f4f9; padding: 20px; border-left: 5px solid #333; margin-bottom: 20px; }
+        .error { background: #ffe6e6; color: #b30000; padding: 12px; border-radius: 4px; margin-bottom: 20px; }
+        button { padding: 10px 16px; font-size: 16px; cursor: pointer; background: #222; color: white; border: none; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+    <h1>Random Quote Generator</h1>
+    <form method="get" action="/">
+        <button type="submit">Get New Quote</button>
+    </form>
+    <br>
+
+    {% if error_message %}
+        <div class="error">{{ error_message }}</div>
+    {% endif %}
+
+    {% if current_quote %}
+        <div class="card">
+            <p><strong>"{{ current_quote.text }}"</strong></p>
+            <p>— <em>{{ current_quote.author }}</em></p>
+        </div>
+    {% endif %}
+
+    <h2>Last 10 Quotes</h2>
+    {% if history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Quote</th>
+                    <th>Author</th>
+                    <th>Fetched At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td>{{ item.text }}</td>
+                    <td>{{ item.author }}</td>
+                    <td>{{ item.fetched_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No quotes saved yet.</p>
+    {% endif %}
+
+</body>
+</html>
